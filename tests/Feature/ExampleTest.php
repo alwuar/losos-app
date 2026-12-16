@@ -14,7 +14,7 @@ class ExampleTest extends TestCase
     {
         $this->seed(CatalogSeeder::class);
 
-        foreach (['/', '/quienes-somos', '/productos', '/servicios', '/contacto', '/productos/maquinaria-muevetierra/ze215e-pro'] as $url) {
+        foreach (['/', '/quienes-somos', '/productos', '/servicios', '/contacto', '/productos/maquinaria-muevetierra/ze215g', '/productos/equipo-industrial?tipo=montacargas'] as $url) {
             $this->get($url)->assertOk();
         }
     }
