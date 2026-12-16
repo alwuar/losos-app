@@ -14,6 +14,7 @@
     @foreach ($items as $slug => $name)
         <li>
             <a href="{{ $url($slug) }}"
+               data-filter="{{ $slug }}"
                @class(['filter-pills__item', 'is-active' => $slug === $active])
                @if ($slug === $active) aria-current="true" @endif>
                 {{ $name }}

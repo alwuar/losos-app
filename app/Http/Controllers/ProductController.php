@@ -26,7 +26,9 @@ class ProductController extends Controller
             'categories' => $catalog->categories(),
             'category' => $current,
             'type' => $type,
-            'products' => $catalog->products($current['slug'], $type),
+            // Todos los equipos de la categoría: el filtro por tipo se hace en el
+            // navegador, sin recargar (resources/js/modules/catalog-filter.js).
+            'products' => $catalog->products($current['slug']),
         ]);
     }
 

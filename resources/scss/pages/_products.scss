@@ -79,6 +79,15 @@
     }
 }
 
+.products-catalog__grid,
+.products-empty {
+    transition: opacity .18s ease;
+
+    .products-catalog.is-filtering & {
+        opacity: 0;
+    }
+}
+
 .products-empty {
     padding: 3rem 1rem;
     border: 1px dashed #e3e6e8;

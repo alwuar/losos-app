@@ -35,26 +35,27 @@
         </div>
     </x-ui.section>
 
-    {{-- Listado --}}
-    <x-ui.section id="catalogo" class="products-catalog">
+    {{-- Listado: se filtra por tipo sin recargar la página (modules/catalog-filter.js) --}}
+    <x-ui.section id="catalogo" class="products-catalog" data-catalog>
         <x-ui.filter-pills
             :items="$category['types']"
             :active="$type"
             :url="fn ($slug) => route('products.index', [$category['slug'], 'tipo' => $slug]).'#catalogo'"
             label="Tipo de equipo" />
 
-        @if ($products->isEmpty())
-            <div class="products-empty" data-reveal="fade">
-                Muy pronto agregaremos equipos en esta categoría.
-                <x-ui.link-arrow :href="route('contact')" class="ms-1">Pregúntanos por disponibilidad</x-ui.link-arrow>
-            </div>
-        @else
-            <div class="products-catalog__grid">
-                @foreach ($products as $product)
-                    <x-cards.product :product="$product" />
-                @endforeach
-            </div>
-        @endif
+        <div class="products-catalog__grid" data-catalog-grid>
+            @foreach ($products as $product)
+                <x-cards.product
+                    :product="$product"
+                    data-type="{{ $product['type'] }}"
+                    :hidden="$product['type'] !== $type" />
+            @endforeach
+        </div>
+
+        <div class="products-empty" data-catalog-empty @if ($products->contains('type', $type)) hidden @endif>
+            Muy pronto agregaremos equipos en esta categoría.
+            <x-ui.link-arrow :href="route('contact')" class="ms-1">Pregúntanos por disponibilidad</x-ui.link-arrow>
+        </div>
     </x-ui.section>
 
 </x-layouts.app>
