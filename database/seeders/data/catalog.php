@@ -538,17 +538,20 @@ return [
         ],
     ],
 
-    // Marcas aliadas (los logos se suben desde el panel)
+    // Marcas aliadas (slider de Inicio). Logos estandarizados a 500 × 216 px, fondo transparente.
     'brands' => [
-        ['name' => 'Zoomlion', 'logo' => 'images/brands/zoomlion.png'],
-        ['name' => 'Manitou', 'logo' => 'images/brands/manitou.png'],
-        ['name' => 'Ammann', 'logo' => 'images/brands/ammann.png'],
-        ['name' => 'Case', 'logo' => 'images/brands/case.png'],
-        ['name' => 'Mega', 'logo' => 'images/brands/mega.png'],
-        ['name' => 'Soosan', 'logo' => 'images/brands/soosan.png'],
-        ['name' => 'Eedy', 'logo' => 'images/brands/eedy.png'],
-        ['name' => 'Donaldson', 'logo' => 'images/brands/donaldson.png'],
-        ['name' => 'Lubral', 'logo' => 'images/brands/lubral.png'],
+        ['name' => 'Zoomlion', 'logo' => 'images/brands/zoomlion.webp'],
+        ['name' => 'Manitou', 'logo' => 'images/brands/manitou.webp'],
+        ['name' => 'Lonking', 'logo' => 'images/brands/lonking.webp'],
+        ['name' => 'Mega', 'logo' => 'images/brands/mega.webp'],
+        ['name' => 'MB Crusher', 'logo' => 'images/brands/mb-crusher.webp'],
+        ['name' => 'Kodu', 'logo' => 'images/brands/kodu.webp'],
+        ['name' => 'Perkins', 'logo' => 'images/brands/perkins.webp'],
+        ['name' => 'Weichai', 'logo' => 'images/brands/weichai.webp'],
+        ['name' => 'Yuchai', 'logo' => 'images/brands/yuchai.webp'],
+        ['name' => 'Donaldson', 'logo' => 'images/brands/donaldson.webp'],
+        ['name' => 'Fleetguard', 'logo' => 'images/brands/fleetguard.webp'],
+        ['name' => 'Lubral', 'logo' => 'images/brands/lubral.webp'],
     ],
 
 ];

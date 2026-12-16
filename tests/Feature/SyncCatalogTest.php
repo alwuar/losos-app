@@ -31,6 +31,9 @@ class SyncCatalogTest extends TestCase
         $this->assertSame('cargadores', $zs080v->type->slug);
         $this->assertSame('2,860 kg', $zs080v->card_specs[0]['value']);
 
+        $this->assertSame(12, \App\Models\Brand::where('is_active', true)->count());
+        $this->assertSame('images/brands/lonking.webp', \App\Models\Brand::where('name', 'Lonking')->value('logo'));
+
         $this->get('/productos/equipo-industrial?tipo=telehandlers')->assertOk()->assertSee('MHT-X 790');
         $this->get('/productos/maquinaria-muevetierra/cdm7130')->assertOk();
     }

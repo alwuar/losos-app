@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductType;
@@ -17,7 +18,9 @@ use Illuminate\Support\Facades\DB;
  *   php artisan losos:catalogo --ocultar-otros → además oculta (no borra) los productos que no están en la lista
  *   php artisan losos:catalogo --forzar        → vuelve a escribir nombre, marca, tipo y datos de la tarjeta
  *
- * Nunca borra productos ni toca fotos, descripción, ventajas, ficha técnica ni PDF.
+ * También pone las marcas aliadas con sus logos (public/images/brands).
+ *
+ * Nunca borra productos ni marcas, ni toca fotos, descripción, ventajas, ficha técnica ni PDF.
  */
 class SyncCatalog extends Command
 {
@@ -38,6 +41,7 @@ class SyncCatalog extends Command
             $this->syncCategories($data['categories']);
             $this->syncProducts($data['products']);
             $this->removeUnusedTypes($data['categories']);
+            $this->syncBrands($data['brands'] ?? []);
         } catch (\Throwable $e) {
             DB::rollBack();
             $this->error($e->getMessage());
@@ -166,6 +170,56 @@ class SyncCatalog extends Command
         }
 
         $this->info("Productos nuevos: {$created} · actualizados: {$updated} · fuera de la lista: {$others->count()}");
+    }
+
+    /**
+     * Marcas aliadas: crea las que faltan y pone el logo del repo a las que no
+     * tienen uno (un logo subido en /admin no se toca, salvo con --forzar).
+     */
+    protected function syncBrands(array $brands): void
+    {
+        $names = [];
+
+        foreach ($brands as $order => $item) {
+            $names[] = $item['name'];
+            $logo = $item['logo'] ?? null;
+            $logo = $logo && file_exists(public_path($logo)) ? $logo : null;
+
+            $brand = Brand::whereRaw('LOWER(name) = ?', [mb_strtolower($item['name'])])->first();
+
+            if (! $brand) {
+                Brand::create(['name' => $item['name'], 'logo' => $logo, 'is_active' => true, 'sort_order' => $order]);
+                $this->line("+ Marca nueva: {$item['name']}");
+
+                continue;
+            }
+
+            $brand->sort_order = $order;
+
+            if ($logo && (blank($brand->logo) || ! file_exists(public_path($brand->logo)) || $this->option('forzar'))) {
+                $brand->logo = $logo;
+            }
+
+            if ($brand->isDirty()) {
+                $brand->save();
+                $this->line("~ Marca: {$item['name']}");
+            }
+        }
+
+        $lower = array_map('mb_strtolower', $names);
+
+        foreach (Brand::where('is_active', true)->get() as $brand) {
+            if (in_array(mb_strtolower($brand->name), $lower, true)) {
+                continue;
+            }
+
+            if ($this->option('ocultar-otros')) {
+                $brand->update(['is_active' => false]);
+                $this->line("- Marca oculta: {$brand->name}");
+            } else {
+                $this->warn("! Marca fuera de la lista y activa: {$brand->name}");
+            }
+        }
     }
 
     /**
