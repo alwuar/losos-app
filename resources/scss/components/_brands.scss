@@ -67,6 +67,11 @@ $brand-strip-gap: 36px;
         .media {
             --media-ratio: 125 / 54;
             background-color: $losos-placeholder;
+
+            // Con logo cargado, sin recuadro gris: el logo va sobre el fondo de la sección
+            &:has(img) {
+                background-color: transparent;
+            }
         }
     }
 
