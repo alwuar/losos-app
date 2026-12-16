@@ -1,5 +1,5 @@
 @props([
-    'label' => 'Hablar x WhatsApp',
+    'label' => 'Hablar por WhatsApp',
     'message' => config('losos.contact.whatsapp_message'),
 ])
 
