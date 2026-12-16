@@ -41,6 +41,7 @@
                     <x-ui.whatsapp-button
                         label="Preguntar por WhatsApp"
                         :message="'Hola, me interesa el equipo '.$product['name'].'.'"
+                        :equipment="trim($product['brand'].' '.$product['name'])"
                         variant="outline-primary"
                         size="lg" />
                 </div>

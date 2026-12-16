@@ -18,6 +18,7 @@ class SeoController extends Controller
             ['url' => route('about'), 'priority' => '0.6'],
             ['url' => route('services'), 'priority' => '0.7'],
             ['url' => route('contact'), 'priority' => '0.6'],
+            ['url' => route('privacy'), 'priority' => '0.2'],
         ]);
 
         $categories = Category::query()->ordered()->get()->map(fn (Category $category) => [

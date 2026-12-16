@@ -93,6 +93,26 @@ class Catalog
             ->all();
     }
 
+    /**
+     * Opciones del formulario de WhatsApp, agrupadas por categoría:
+     * ['Maquinaria Muevetierra' => ['Zoomlion ZE215G', …], …]
+     */
+    public function whatsappOptions(): array
+    {
+        return Product::query()
+            ->published()
+            ->ordered()
+            ->with('category')
+            ->get()
+            ->groupBy(fn (Product $product) => $product->category->name)
+            ->map(fn ($products) => $products
+                ->map(fn (Product $product) => trim($product->brand.' '.$product->name))
+                ->unique()
+                ->values()
+                ->all())
+            ->all();
+    }
+
     public function brands(): array
     {
         return Brand::query()

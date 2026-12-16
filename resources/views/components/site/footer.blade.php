@@ -39,6 +39,7 @@
 
         <p class="site-footer__bottom">
             {{ $showroom['name'] }} {{ $showroom['short'] }}
+            <span class="site-footer__legal">· <a href="{{ route('privacy') }}">Aviso de privacidad</a></span>
         </p>
     </div>
 </footer>

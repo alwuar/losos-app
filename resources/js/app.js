@@ -8,6 +8,7 @@ import { initGalleries } from './modules/gallery';
 import { initHeroSlider } from './modules/hero-slider';
 import { initReveal } from './modules/reveal';
 import { initSmoothScroll } from './modules/smooth-scroll';
+import { initWhatsappLead } from './modules/whatsapp-lead';
 
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
@@ -16,4 +17,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initGalleries();
     initHeroSlider();
     initReveal();
+    initWhatsappLead();
 });

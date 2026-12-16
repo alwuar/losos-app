@@ -32,6 +32,7 @@
 
                         <div class="col-12 contact-page__submit">
                             <x-ui.button type="submit" class="form-submit">Enviar</x-ui.button>
+                            <p class="contact-page__legal">Al enviar aceptas nuestro <a href="{{ route('privacy') }}" target="_blank">aviso de privacidad</a>.</p>
                         </div>
                     </div>
                 </form>

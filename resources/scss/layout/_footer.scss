@@ -82,6 +82,11 @@
         text-align: center;
     }
 
+    &__legal a {
+        color: inherit;
+        text-decoration: underline;
+    }
+
     @include media-breakpoint-down(xl) {
         padding: 3rem 0 2.5rem;
 

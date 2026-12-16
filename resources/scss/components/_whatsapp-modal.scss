@@ -1,0 +1,137 @@
+// =============================================================================
+// Formulario emergente de «Hablar por WhatsApp» (<x-site.whatsapp-modal>)
+// =============================================================================
+
+.has-modal {
+    overflow: hidden;
+}
+
+.wa-modal {
+    width: min(440px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: $border-radius-lg;
+    background: $white;
+    color: $losos-ink;
+    box-shadow: 0 24px 60px rgba($losos-navy, .28);
+    overflow-y: auto;
+
+    &::backdrop {
+        background: rgba($losos-navy, .6);
+    }
+
+    &[open] {
+        animation: wa-modal-in .22s ease-out;
+    }
+
+    &__panel {
+        position: relative;
+        display: grid;
+        gap: 1rem;
+        padding: 2rem 1.75rem 1.5rem;
+    }
+
+    &__close {
+        position: absolute;
+        top: .75rem;
+        right: .75rem;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: $losos-gray;
+        transition: background-color .2s ease, color .2s ease;
+
+        &:hover {
+            background: rgba($losos-navy, .06);
+            color: $losos-navy;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        padding-right: 2rem;
+        font-size: 1.375rem;
+        font-weight: $font-weight-bold;
+        color: $losos-navy;
+    }
+
+    &__lead {
+        margin: -.5rem 0 .25rem;
+        font-size: .875rem;
+        color: $losos-gray;
+    }
+
+    &__optional {
+        font-weight: $font-weight-normal;
+        color: $losos-gray;
+    }
+
+    .form-field {
+        margin: 0;
+    }
+
+    .invalid-feedback:empty {
+        display: none;
+    }
+
+    // Campo trampa para robots: fuera de la vista y del lector de pantalla
+    &__trap {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    &__error {
+        margin: 0;
+        font-size: .875rem;
+        color: $danger;
+    }
+
+    &__submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        width: 100%;
+        height: 44px;
+        margin-top: .25rem;
+        font-weight: $font-weight-bold;
+
+        .bi {
+            font-size: 1.125rem;
+        }
+    }
+
+    &__legal {
+        margin: 0;
+        font-size: .75rem;
+        text-align: center;
+        color: $losos-gray;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &[open] {
+            animation: none;
+        }
+    }
+}
+
+@keyframes wa-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+}

@@ -40,6 +40,8 @@
 
     <x-site.footer />
 
+    <x-site.whatsapp-modal />
+
     @stack('scripts')
 </body>
 </html>

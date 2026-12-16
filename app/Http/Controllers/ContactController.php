@@ -27,6 +27,7 @@ class ContactController extends Controller
 
         // Primero se guarda aquí; así ningún mensaje se pierde aunque Nerby no responda.
         $message = ContactMessage::create([
+            'source' => ContactMessage::SOURCE_CONTACT,
             'first_name' => $data['first_name'],
             'last_name' => $data['last_name'],
             'email' => $data['email'],

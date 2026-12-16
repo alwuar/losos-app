@@ -39,9 +39,7 @@ class NerbyLeads
                     'telefono' => $message->phone,
                     'empresa' => $message->company,
                     'interes' => $message->equipment,
-                    'mensaje' => $message->equipment
-                        ? "Pidió información de: {$message->equipment}"
-                        : 'Escribió desde el formulario de contacto.',
+                    'mensaje' => $this->note($message),
                 ]);
 
             if ($response->successful() && $response->json('ok') === true) {
@@ -58,6 +56,16 @@ class NerbyLeads
         $message->forceFill(['nerby_error' => Str::limit($error, 290)])->save();
 
         return false;
+    }
+
+    /** Nota que acompaña al prospecto en Nerby: de dónde llegó y qué pidió. */
+    protected function note(ContactMessage $message): string
+    {
+        $from = $message->source === ContactMessage::SOURCE_WHATSAPP
+            ? 'Llegó desde el botón «Hablar por WhatsApp» del sitio; se le abrió WhatsApp para continuar ahí.'
+            : 'Escribió desde el formulario de contacto del sitio.';
+
+        return $message->equipment ? "{$from}\nInterés: {$message->equipment}" : $from;
     }
 
     /** Reintenta los pendientes, del más viejo al más nuevo. Devuelve cuántos llegaron. */

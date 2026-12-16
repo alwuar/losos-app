@@ -58,3 +58,15 @@
     .contact-locations { padding: 4rem 0; }
     .contact-locations .section-heading { margin-bottom: 2.5rem; }
 }
+
+.contact-page__legal {
+    margin: .75rem 0 0;
+    font-size: .75rem;
+    text-align: center;
+    color: $losos-gray;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+}

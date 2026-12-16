@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Mensaje del formulario de contacto. Se guarda siempre y luego se manda a Nerby,
+ * Mensaje del formulario de contacto o del botón de WhatsApp (source: contacto | whatsapp). Se guarda siempre y luego se manda a Nerby,
  * donde queda como prospecto en el embudo de ventas.
  */
 #[Fillable([
-    'first_name', 'last_name', 'email', 'phone', 'company', 'equipment', 'page_url',
+    'source', 'first_name', 'last_name', 'email', 'phone', 'company', 'equipment', 'page_url',
 ])]
 class ContactMessage extends Model
 {
@@ -21,6 +21,10 @@ class ContactMessage extends Model
             'nerby_sent_at' => 'datetime',
         ];
     }
+
+    public const SOURCE_CONTACT = 'contacto';
+
+    public const SOURCE_WHATSAPP = 'whatsapp';
 
     /** Los que todavía no llegan a Nerby. */
     public function scopePending(Builder $query): void

@@ -1,0 +1,31 @@
+// =============================================================================
+// Páginas de texto legal (aviso de privacidad)
+// =============================================================================
+
+.legal-page {
+    &__body {
+        max-width: 760px;
+        margin: 0 auto;
+        color: $losos-ink;
+        line-height: 1.7;
+
+        h2 {
+            margin: 2.25rem 0 .75rem;
+            font-size: 1.25rem;
+            color: $losos-navy;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+        }
+
+        li + li {
+            margin-top: .25rem;
+        }
+    }
+
+    &__updated {
+        font-size: .875rem;
+        color: $losos-gray;
+    }
+}
